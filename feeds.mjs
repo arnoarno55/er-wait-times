@@ -81,12 +81,37 @@ async function cached(key,age,work){
   })();
   return item.pending;
 }
+// The ministry also publishes the hourly counts in Données Québec's CKAN datastore.
+export function readOpenBeds(payload,now=Date.now()){
+  const counts={};
+  if(!payload?.success||!Array.isArray(payload.result?.records))return counts;
+  for(const r of payload.result.records){
+    const h=hospitals.find(x=>x.permit===String(r.No_permis_installation));
+    const used=r.Nombre_de_civieres_occupees,total=r.Nombre_de_civieres_fonctionnelles;
+    const m=String(r.Mise_a_jour).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::\d\d)?$/);
+    if(!h||!m||!/^\d+$/.test(used)||!/^\d+$/.test(total)||+total<=0)continue;
+    const bedTime=eastern(...m.slice(1).map(Number));
+    if(fresh(bedTime,now,120)&&(!counts[h.id]||counts[h.id].bedTime<bedTime)){
+      counts[h.id]={bedTime,used:+used,total:+total};
+    }
+  }
+  return counts;
+}
+async function hourlyCounts(){
+  try{
+    const url='https://www.donneesquebec.ca/recherche/api/3/action/datastore_search?resource_id=a9272cc9-8234-40d1-9806-9f6b4c75c20d&limit=500';
+    const rows=readOpenBeds(JSON.parse(await get(url)));
+    if(Object.keys(rows).length)return rows;
+  }catch(err){console.warn('Données Québec',err.message)}
+  return readBeds(await get(beds));
+}
 async function province(){
   const rows={};
   // Surface every source timestamp separately. Discard pages incompatible with our parser.
   for(let n=1;n<=12;n+=3){
     const group=await Promise.allSettled([n,n+1,n+2].map(async page=>readQc(await get(qc+'?tx_solr%5Bpage%5D='+page))));
     for(const result of group)if(result.status==='fulfilled')Object.assign(rows,result.value);
+    if(n===1&&group.every(x=>x.status==='rejected')){console.warn('Québec reports', group[0].reason.message);break}
   }
   return rows;
 }
@@ -111,6 +136,6 @@ async function hamilton(){
 export async function getData(region){
   if(region==='ON')return cached('hamilton',5,hamilton);
   if(region==='BC')return cached('vancouver',5,async()=>readBC(await get(bc)));
-  const [waits,counts]=await Promise.all([cached('quebec',15,province),cached('stretchers',15,async()=>readBeds(await get(beds)))]);
+  const [waits,counts]=await Promise.all([cached('quebec',15,province),cached('stretchers',15,hourlyCounts)]);
   return Object.fromEntries(hospitals.filter(h=>h.region==='QC').map(h=>[h.id,{...waits[h.id],...counts[h.id]}]));
 }

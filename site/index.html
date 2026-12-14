@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ER wait times | Arnaud Joakim</title>
+<meta name="description" content="Find emergency departments in Montréal, other Québec cities, Hamilton and Metro Vancouver. Check published waits, pediatric facilities and report times.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arnaudjoakim.com/er-wait-times/">
+<link rel="icon" href="../brand/icons/favicon.svg"><link rel="apple-touch-icon" href="../brand/icons/apple-touch-icon.png">
+<meta property="og:image" content="https://arnaudjoakim.com/er-wait-times/share.png">
+<link rel="stylesheet" href="../brand/brand.css"><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css">
+<!-- Pilot Light analytics via Tag Manager -->
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+    if (navigator.globalPrivacyControl === true) {
+      button.disabled = true;
+      button.textContent = fr ? 'Statistiques désactivées par votre navigateur' : 'Analytics disabled by your browser';
+    }
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin + from.pathname;
+        } catch {}
+        tag('set', {
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.createElement('div');
+    bar.id = 'aj-analytics';
+    bar.style.cssText = 'background:#FFFAF2;text-align:center;padding:4px 20px';
+    button = document.createElement('button');
+    button.type = 'button';
+    button.style.cssText = 'font:600 14px/1.4 var(--aj-text,sans-serif);text-decoration:underline;text-underline-offset:3px;color:#1645B5;background:transparent;border:0;min-height:44px;padding:8px;cursor:pointer;white-space:normal';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    const policy = document.createElement('a');
+    policy.style.cssText = 'display:inline-block;font:600 14px/1.4 "AJ DM Sans",sans-serif;color:#1645B5;text-decoration:underline;padding:8px;vertical-align:middle';
+    function languageLink() {
+      const french = document.documentElement.lang.startsWith('fr');
+      policy.href = french ? '/#confidentialite' : '/#privacy';
+      policy.textContent = french ? 'Confidentialité' : 'Privacy policy';
+    }
+    languageLink();
+    new MutationObserver(languageLink).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    bar.append(policy, button);
+    document.body.appendChild(bar);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+<script defer src="leaflet.js"></script><script defer src="app.js"></script><style>#aj-analytics a{display:none!important}#aj-analytics button{font:600 14px var(--aj-text);color:#1645B5;text-decoration:underline;margin:auto}#aj-analytics{padding:0 10px 10px!important}</style>
+</head>
+<body class="aj-app">
+<header><div class="wrap">
+<a class="aj-sign" href="/"><img src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a>
+<div class="right"><a href="#about" id="guide" data-i="guide">About the data</a><button id="lang" lang="fr" aria-label="Afficher en français">FR</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 data-i="title">ER wait times</h1>
+<p data-i="subtitle">Find an emergency department and check its latest report.</p></div>
+<a class="danger" href="tel:911"><span data-icon="phone"></span><span><b data-i="danger">Life-threatening emergency?</b><strong data-i="call">Call 911 now</strong></span></a>
+</div>
+<div class="filters">
+<label class="city"><span data-icon="pin"></span><select id="city" aria-label="City"><option>Montréal</option></select><span data-icon="down"></span></label>
+<div class="modes" role="group" aria-label="Care type">
+<button data-mode="all" aria-pressed="true"><span data-icon="hospital"></span><span data-i="all">All ERs</span></button>
+<button data-mode="kids" aria-pressed="false"><span data-icon="child"></span><span data-i="kids">Pediatrics</span></button>
+<button data-mode="minor" aria-pressed="false"><span data-icon="aid"></span><span data-i="minor">Minor emergency</span></button>
+<button data-mode="major" aria-pressed="false"><span data-icon="pulse"></span><span data-i="major">Major emergency</span></button>
+</div>
+<button id="refresh"><span data-icon="refresh"></span><span data-i="refresh">Refresh</span></button>
+</div>
+<div id="context" hidden></div>
+<div class="report"><span data-icon="info"></span><div id="note" role="status">Checking official reports…</div><a id="source" href="https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences" target="_blank" rel="noreferrer">Québec.ca ↗</a></div>
+<div class="board">
+<section id="panel" aria-labelledby="count">
+<div class="paneltop"><h2 id="count">Montréal</h2><button id="listToggle" data-i="map">Map</button>
+<label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Search hospitals" placeholder="Search hospitals"></label></div>
+<div id="list"></div>
+</section>
+<div class="canvas">
+<div id="map" role="region" aria-label="Hospital map"></div>
+<button id="fit"><span data-icon="fit"></span></button><button id="showList" data-i="list">List</button>
+<div class="key"><span><i>H</i><span data-i="er">Hospital</span></span><span><i>♥</i><span data-i="kids">Pediatrics</span></span></div>
+<div id="tileError" hidden></div>
+</div>
+</div>
+<noscript>Enable JavaScript to use the map. For a life-threatening emergency call 911. En cas de danger de mort, composez le 911.</noscript>
+<div class="below"><span data-i="triage">Triage teams see the most serious cases first. Your wait can change.</span><a href="tel:811" data-i="advice">Health advice · 811</a></div>
+<details id="about"><summary data-i="guide">About the data</summary><div id="method"></div>
+<p><a href="https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences">Québec.ca</a> · <a href="https://www.donneesquebec.ca/recherche/dataset/d4541afe-9391-44bf-a78f-dae3c9cf1217" data-i="beds">Stretchers</a> · <a href="https://www.donneesquebec.ca/recherche/dataset/51998b55-7d4c-4381-8c20-0ac1cd9c1b87" data-i="locations">Hospital locations</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://edwaittimes.ca/legacy">ED Wait Times BC</a> · <a href="https://www.hamiltonemergencywaittimes.ca/">Hamilton</a> · <a href="https://sante.quebec/aide-et-ressources/quand-consulter-urgence/">Santé Québec</a></p>
+</details>
+</main>
+<footer class="wrap"><span>© Arnaud Joakim</span><a id="privacy" href="/#privacy" data-i="privacy">Privacy policy</a></footer>
+</body></html>

@@ -1,0 +1,18 @@
+name: Refresh hospital reports
+on:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  refresh:
+    if: github.repository == 'arnoarno55/er-wait-times' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Request the existing main-branch publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/arnoarno55/er-wait-times/actions/workflows/deploy.yml/dispatches -f ref=main

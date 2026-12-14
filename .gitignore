@@ -1,0 +1,4 @@
+site/reports.json
+.env*
+*.log
+node_modules/

@@ -1,0 +1,1 @@
+Keep the Pilot Light header and shared fonts, English and French UI, folder URLs and accessible controls. Keep charts, timestamps and triage advice clear. Never derive waits from occupancy. Verify stale, closed and missing results. Run the tests in README before publishing. Do not send searches or health selections to analytics. Keep edits within this app.

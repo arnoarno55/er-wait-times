@@ -24,6 +24,40 @@
   const layer = window.dataLayer = window.dataLayer || [];
   function tag() { layer.push(arguments); }
 
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'er-wait-times';
+  const bindings = [
+    {
+      "#lang": "language_change",
+      "#refresh": "manual_refresh",
+      "#listToggle,#showList": "view_change",
+      "a[href=\"#about\"]": "guide_open"
+    },
+    {}
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  document.addEventListener('toggle', e => {
+    if (e.target instanceof HTMLDetailsElement && e.target.open) {
+      if(e.target.id==='about') usage('guide_open');
+    }
+  },true);
+
+
   function render() {
     if (!button) return;
     const fr = document.documentElement.lang.startsWith('fr');
@@ -46,9 +80,11 @@
         let referrer = '';
         try {
           const from = new URL(document.referrer);
-          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin + from.pathname;
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
         } catch {}
+        // Keep these visits isolated from the portfolio and other tools.
         tag('set', {
+          client_id: crypto.randomUUID(), cookie_prefix: 'aj10', cookie_expires: 0, cookie_update: false,
           page_referrer: referrer,
           page_location: location.origin + location.pathname,
           allow_google_signals: false, allow_ad_personalization_signals: false
@@ -61,7 +97,7 @@
       }
     } else {
       if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
-      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+      for (const name of ['_ga', '_ga_ED4JSV6HV7', 'aj${i}_ga', 'aj${i}_ga_ED4JSV6HV7', 'aj${i}__ga', 'aj${i}__ga_ED4JSV6HV7']) {
         for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
           document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
         }

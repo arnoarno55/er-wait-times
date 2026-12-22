@@ -1,0 +1,12 @@
+# Changes / Modifications
+
+## 2026-12-22
+
+- Underlined map attribution links and improved keyboard focus. Localized page metadata and added application details for search.
+- Soulignement des liens de la carte et amélioration du focus au clavier. Adaptation des métadonnées et ajout de données structurées pour la recherche.
+
+## Recovery / Restauration
+
+Revert this change to restore the interface from d8ff0ca96. Run the README checks, use the normal deployment workflow and verify both languages and the latest report timestamps. Never restore stale reports.
+
+Annulez cette modification pour rétablir l’interface de d8ff0ca96. Suivez les tests du README et la procédure de déploiement habituelle. Vérifiez les deux langues et les heures des derniers rapports. Ne rétablissez pas de rapports périmés.

@@ -58,6 +58,8 @@ button:hover,#lang:hover,#refresh:hover,.hit:hover,.hit[aria-pressed=true]{backg
 .key i,.name i{font:750 14px var(--aj-text);text-align:center;border-radius:8px;line-height:26px;width:26px;height:26px;background:var(--blue);color:white;flex:none}
 .key span+span i,.name .kid{background:var(--orange);color:var(--ink)}
 #map{height:100%;width:100%;background:#dce9ed;z-index:0;font-family:var(--aj-text)}
+.leaflet-container .leaflet-control-attribution a{color:#1645b5;text-decoration:underline;text-underline-offset:2px}
+.leaflet-container .leaflet-control-attribution a:focus-visible{outline:2px solid #0b1833;outline-offset:1px}
 .leaflet-tile-pane{filter:saturate(.68)}
 #fit,#showList,.key,#tileError{position:absolute;z-index:1;box-shadow:0 2px 12px #0b183320;border:1px solid var(--line);background:white}
 #fit{right:14px;top:14px;width:44px}

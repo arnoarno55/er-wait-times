@@ -26,7 +26,10 @@ const strings={
 };
 function localize(){
  document.documentElement.lang=fr?'fr-CA':'en-CA';
- document.title=t(...strings.title)+' | Arnaud Joakim';
+ document.title=t('ER wait times in Québec, Hamilton and Metro Vancouver | Arnaud Joakim','Attente aux urgences au Québec, à Hamilton et dans le Grand Vancouver | Arnaud Joakim');
+ const summary=document.querySelector('meta[name="description"]');
+ summary.dataset.en ||= summary.content;
+ summary.content=t(summary.dataset.en,'Trouvez une urgence au Québec, à Hamilton ou dans le Grand Vancouver. Consultez les délais publiés, les services pédiatriques et l’heure du dernier rapport.');
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(...strings[el.dataset.i]));
  const lang=$('#lang');lang.textContent=t('FR','EN');lang.lang=t('fr','en');lang.setAttribute('aria-label',t('Afficher en français','View in English'));
  $('#privacy').hash=t('privacy','confidentialite');

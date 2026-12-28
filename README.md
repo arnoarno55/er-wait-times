@@ -17,3 +17,9 @@ Use Node 22 or newer and Python 3. Run `node --test feeds.test.mjs`, `node colle
 The refresh workflow requests a main-branch deployment every ten minutes. GitHub schedules can be delayed and disabled after 60 days of repository inactivity. Monitor both workflows and re-enable the schedule if necessary. The page checks every five minutes while visible and hides estimates after 120 minutes in Québec, 45 minutes in Hamilton or 30 minutes in Metro Vancouver.
 
 Only the nine listed files in site/ are published by the OIDC workflow. The publisher compares live file hashes and stops on conflicts. Review the receiver state before retrying HTTP 409. For rollback, revert the affected revision on main and verify the production folder, its reports and the bilingual homepage link.
+
+## 2026-12-27 · Bilingual URLs
+
+English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
+
+For recovery, compare against 136916db67e8c730e0648903b5069b1a570dbb7e before reverting the migration commit. Coordinate the domain routing and sitemap rollback with the page restoration. Keep the new destinations available for cached redirects. Verify both direct loads, language switches, local links, metadata and the main interaction over HTTPS.

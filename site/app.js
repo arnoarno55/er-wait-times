@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const city=$('#city'),query=$('#search'),list=$('#list'),refresh=$('#refresh');
 let fr=false,mode='all',hospitals=[],data={},busy=true,failed=false,selected='',seq=0,visible=[],markers={},checked=0;
-try{fr=localStorage.getItem('aj.language.v1')==='fr'}catch{}
+fr=window.ajEntry==='fr';
 const t=(en,f)=>fr?f:en;
 const paths={
  phone:'M6 3H3C2 13 11 22 21 21V16L16 14L14 16Q9 14 8 10L10 8L8 3Z',
@@ -187,7 +187,7 @@ async function update(reset=false){
  busy=true;failed=false;refresh.disabled=true;refresh.setAttribute('aria-busy','true');
  if(reset)render();else $('#note').textContent=t('Checking official reports…','Vérification des données…');
  try{
-  const res=await fetch('reports.json?period='+Math.floor(Date.now()/300000),{signal:AbortSignal.timeout(55000),cache:'no-store'});
+  const res=await fetch('/er-wait-times/reports.json?period='+Math.floor(Date.now()/300000),{signal:AbortSignal.timeout(55000),cache:'no-store'});
   if(!res.ok)throw Error();
   const d=(await res.json())[bc()?'BC':on()?'ON':'QC'];
   if(n!==seq)return;
@@ -199,7 +199,7 @@ async function update(reset=false){
 async function start(){
  localize();
  try{
-  hospitals=await (await fetch('hospitals.json')).json();
+  hospitals=await (await fetch('/er-wait-times/hospitals.json')).json();
   city.replaceChildren();
   for(const name of new Set(hospitals.map(x=>x.city))){
     city.add(new Option(name+(name==='Vancouver'?' · BC':name==='Hamilton'?' · ON':' · QC'),name));

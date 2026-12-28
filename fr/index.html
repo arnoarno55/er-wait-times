@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr-CA">
+<head><meta charset="utf-8"><link rel="canonical" href="https://arnaudjoakim.com/fr/temps-attente-urgences/">
+<link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/er-wait-times/">
+<link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/fr/temps-attente-urgences/">
+<link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/er-wait-times/">
+<style>.aj-guide{max-width:66ch;padding:1rem;margin:1rem auto;font:1rem/1.6 var(--aj-text,sans-serif);color:#101c38;background:#fffaf2}html:lang(fr) .aj-guide [lang=en],html:lang(en) .aj-guide [lang=fr]{display:none}</style><script>window.ajEntry=(()=>{const u=new URL(location.href),choice=u.searchParams.get('lang')||new URLSearchParams(u.hash.slice(1)).get('lang')||u.hash.slice(1);return ['fr','en'].includes(choice)?choice:document.documentElement.lang.slice(0,2)})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temps d’attente aux urgences au Québec, à Hamilton et à Vancouver</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Temps d’attente aux urgences au Québec, à Hamilton et à Vancouver","url":"https://arnaudjoakim.com/fr/temps-attente-urgences/","inLanguage":"fr-CA","operatingSystem":"Web","applicationCategory":"HealthApplication","description":"Recherchez un service d’urgence et vérifiez l’heure de mise à jour. Le taux d’occupation indique la part des places occupées. Il ne permet pas de prévoir votre temps d’attente."}</script>
+<meta name="description" content="Recherchez un service d’urgence et vérifiez l’heure de mise à jour.">
+<meta name="robots" content="index,follow">
+
+<link rel="icon" href="/brand/icons/favicon.svg"><link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<meta property="og:image" content="https://arnaudjoakim.com/er-wait-times/share.png">
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/er-wait-times/leaflet.css"><link rel="stylesheet" href="/er-wait-times/style.css">
+<!-- Pilot Light analytics via Tag Manager -->
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'er-wait-times';
+  const bindings = [
+    {
+      "#lang": "language_change",
+      "#refresh": "manual_refresh",
+      "#listToggle,#showList": "view_change",
+      "a[href=\"#about\"]": "guide_open"
+    },
+    {}
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  document.addEventListener('toggle', e => {
+    if (e.target instanceof HTMLDetailsElement && e.target.open) {
+      if(e.target.id==='about') usage('guide_open');
+    }
+  },true);
+
+
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
+        } catch {}
+        // Keep these visits isolated from the portfolio and other tools.
+        tag('set', {
+          client_id: crypto.randomUUID(), cookie_prefix: 'aj10', cookie_expires: 0, cookie_update: false,
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7', 'aj${i}_ga', 'aj${i}_ga_ED4JSV6HV7', 'aj${i}__ga', 'aj${i}__ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
+    button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    bar.appendChild(button);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+<script defer src="/er-wait-times/leaflet.js"></script><script defer src="/er-wait-times/app.js?v=seo27"></script>
+<style>
+#aj-end{display:block;clear:both;position:relative;isolation:isolate;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 env(safe-area-inset-bottom);background:#0b1833;color:#fffaf2;text-align:left;font:500 16px/1.5 "AJ DM Sans",sans-serif;letter-spacing:0;border:none;flex:none;grid-column:1/-1}
+#aj-end *{box-sizing:border-box}
+#aj-end .aj-base{width:min(1160px,90%);margin:auto;padding:42px 0 16px}
+#aj-end .aj-row,#aj-end .aj-group{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+#aj-end .aj-group{justify-content:flex-start}
+#aj-end a,#aj-end button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;border:0;padding:0;background:none;box-shadow:none;letter-spacing:0;text-transform:none;text-decoration:none;font:650 16px/1.35 "AJ DM Sans",sans-serif;color:#fffaf2;cursor:pointer;width:auto;height:auto;border-radius:0}
+#aj-end .aj-name{font:735 24px/1 "AJ Outfit",sans-serif;letter-spacing:-1px;gap:10px}
+#aj-end img{height:39px;width:39px;background:#fffaf2;border-radius:11px;padding:3px}
+#aj-end .aj-message{background:#ffc068;color:#0b1833;padding:12px 21px;border-radius:50px;font-weight:750}
+#aj-end .aj-tag{color:#c5e6ff;font-size:15px;margin:6px 0 0}
+#aj-end .aj-bottom{border-top:1px solid #40516e;margin-top:30px;padding-top:13px}
+#aj-end .aj-bottom,#aj-end .aj-bottom :is(a,button){color:#c5e6ff;font-size:14px}
+#aj-end :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+#aj-end :is(a,button):focus-visible{outline:3px solid #ffc068;outline-offset:5px}
+#aj-end .aj-message:hover{background:#c5e6ff;text-decoration:none}
+#aj-end [hidden],html:lang(fr) #aj-end [lang=en],html:not(:lang(fr)) #aj-end [lang=fr]{display:none!important}
+@media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
+@media print{#aj-end{display:none}}
+</style>
+<meta property="og:url" content="https://arnaudjoakim.com/fr/temps-attente-urgences/"></head>
+<body class="aj-app">
+<header><div class="wrap">
+<a class="aj-sign" href="/fr/"><img src="/brand/pilot-light.svg" alt="">Arnaud Joakim</a>
+<div class="right"><a href="#about" id="guide" data-i="guide">À propos des données</a><button id="lang" lang="fr" aria-label="Afficher en français">FR</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 data-i="title">Attente aux urgences</h1>
+<p data-i="subtitle">Trouvez une urgence et consultez les dernières données.</p></div>
+<a class="danger" href="tel:911"><span data-icon="phone"></span><span><b data-i="danger">Vie en danger?</b><strong data-i="call">Appelez le 911</strong></span></a>
+</div>
+<div class="filters">
+<label class="city"><span data-icon="pin"></span><select id="city" aria-label="City"><option>Montréal</option></select><span data-icon="down"></span></label>
+<div class="modes" role="group" aria-label="Care type">
+<button data-mode="all" aria-pressed="true"><span data-icon="hospital"></span><span data-i="all">Toutes</span></button>
+<button data-mode="kids" aria-pressed="false"><span data-icon="child"></span><span data-i="kids">Pédiatrie</span></button>
+<button data-mode="minor" aria-pressed="false"><span data-icon="aid"></span><span data-i="minor">Urgence mineure</span></button>
+<button data-mode="major" aria-pressed="false"><span data-icon="pulse"></span><span data-i="major">Urgence majeure</span></button>
+</div>
+<button id="refresh"><span data-icon="refresh"></span><span data-i="refresh">Actualiser</span></button>
+</div>
+<div id="context" hidden></div>
+<div class="report"><span data-icon="info"></span><div id="note" role="status">Checking official reports…</div><a id="source" href="https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences" target="_blank" rel="noreferrer">Québec.ca ↗</a></div>
+<div class="board">
+<section id="panel" aria-labelledby="count">
+<div class="paneltop"><h2 id="count">Montréal</h2><button id="listToggle" data-i="map">Carte</button>
+<label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Search hospitals" placeholder="Search hospitals"></label></div>
+<div id="list"></div>
+</section>
+<div class="canvas">
+<div id="map" role="region" aria-label="Hospital map"></div>
+<button id="fit"><span data-icon="fit"></span></button><button id="showList" data-i="list">Liste</button>
+<div class="key"><span><i>H</i><span data-i="er">Hôpital</span></span><span><i>♥</i><span data-i="kids">Pédiatrie</span></span></div>
+<div id="tileError" hidden></div>
+</div>
+</div>
+<noscript>Enable JavaScript to use the map. For a life-threatening emergency call 911. En cas de danger de mort, composez le 911.</noscript>
+<div class="below"><span data-i="triage">Les cas les plus graves passent en premier. Votre attente peut varier.</span><a href="tel:811" data-i="advice">Conseils santé · 811</a></div>
+<details id="about"><summary data-i="guide">À propos des données</summary><div id="method"></div>
+<p><a href="https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/situation-urgences">Québec.ca</a> · <a href="https://www.donneesquebec.ca/recherche/dataset/d4541afe-9391-44bf-a78f-dae3c9cf1217" data-i="beds">Civières</a> · <a href="https://www.donneesquebec.ca/recherche/dataset/51998b55-7d4c-4381-8c20-0ac1cd9c1b87" data-i="locations">Installations</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://edwaittimes.ca/legacy">ED Wait Times BC</a> · <a href="https://www.hamiltonemergencywaittimes.ca/">Hamilton</a> · <a href="https://sante.quebec/aide-et-ressources/quand-consulter-urgence/">Santé Québec</a></p>
+</details>
+</main><aside class="aj-guide" translate="no"><p lang="en">Search for an emergency department and check when the report was updated. Occupancy measures how many spaces are in use. It cannot tell you how long you will wait.</p><p lang="fr">Recherchez un service d’urgence et vérifiez l’heure de mise à jour. Le taux d’occupation indique la part des places occupées. Il ne permet pas de prévoir votre temps d’attente.</p></aside>
+
+<div id="aj-end" role="contentinfo">
+  <div class="aj-base">
+    <div class="aj-row">
+      <div><a class="aj-name" href="/fr/" data-foot="home"><img src="/brand/pilot-light.svg" alt="" width="39" height="39">Arnaud Joakim</a>
+      <div class="aj-tag"><span lang="en">Applied AI &amp; automation · Montréal</span><span lang="fr">IA appliquée et automatisation · Montréal</span></div></div>
+      <div class="aj-group">
+        <a href="/fr/#tools" data-foot="tools"><span lang="en">Tools</span><span lang="fr">Outils</span></a>
+        <a href="/fr/#profile" data-foot="profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="aj-message" href="/fr/contact/" data-foot="contact"><span lang="en">Contact me</span><span lang="fr">Me joindre</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="aj-row aj-bottom"><span>© 2026 Arnaud Joakim</span>
+      <div class="aj-group">
+        <a href="/fr/confidentialite/" class="aj-privacy" id="privacy"><span lang="en">Privacy policy</span><span lang="fr">Confidentialité</span></a><a id="aj-alternate" lang="en" hreflang="en-CA" href="/er-wait-times/">English</a>
+        <span id="aj-analytics"></span>
+        <a href="#top" data-foot="top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, end = document.getElementById('aj-end');
+  function sync() {
+    const lang = root.lang.startsWith('fr') ? '#fr' : '';
+    end.querySelector('.aj-message').href = (lang==='#fr'?'/fr/contact/':'/contact/');
+    end.querySelector('.aj-privacy').href = (lang==='#fr'?'/fr/confidentialite/':'/privacy/');
+  }
+  sync();
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+  end.querySelector('[data-foot="top"]').addEventListener('click',e=>{
+    e.preventDefault();
+    const first = document.querySelector('a.aj-sign') || document.body;
+    first.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+<script>(() => {
+ const routes=["/er-wait-times/", "/fr/temps-attente-urgences/"], labels=["ER Wait Times in Québec, Hamilton and Metro Vancouver", "Temps d’attente aux urgences au Québec, à Hamilton et à Vancouver", "Search for an emergency department and check when the report was updated. Occupancy measures how many spaces are in use. It cannot tell you how long you will wait.", "Recherchez un service d’urgence et vérifiez l’heure de mise à jour. Le taux d’occupation indique la part des places occupées. Il ne permet pas de prévoir votre temps d’attente."], links={"/": "/fr/", "/montreal-metro-rent-map/": "/fr/loyers-metro-montreal/", "/lead-cost-calculator/": "/fr/calculateur-cout-par-prospect/", "/flyer-to-fork/": "/fr/flyer-to-fork/", "/haltes-chaleur-montreal/": "/fr/haltes-chaleur-montreal/", "/jet-fire/": "/fr/jet-fire/", "/la-princesse-l-avion/": "/fr/la-princesse-l-avion/", "/er-wait-times/": "/fr/temps-attente-urgences/", "/contact/": "/fr/contact/", "/privacy/": "/fr/confidentialite/", "/prompt-studio/": "/fr/prompt-studio/", "/market/": "/fr/market/", "/market-turn-watch/": "/fr/market-turn-watch/", "/market-observatory/": "/fr/market-observatory/", "/blog/": "/fr/blog/", "/blog/grocery-flyer-meal-planning/": "/fr/blog/planifier-repas-circulaires/", "/free-with-kids/": "/fr/activites-gratuites-enfants/", "/city-quests/": "/fr/city-quests/", "/blog/montreal-between-two-notes/": "/fr/blog/montreal-entre-deux-notes/", "/about/": "/fr/a-propos/", "/blog/city-quests-montreal/": "/fr/blog/city-quests-montreal/", "/riviera-rush/": "/fr/riviera-rush/", "/wildquest/": "/fr/wildquest/", "/blockcraft-valley/": "/fr/blockcraft-valley/", "/blog/circles-of-light/": "/fr/blog/cercles-de-lumiere/", "/blog/economic-growth-inflation/": "/fr/blog/croissance-economique-inflation/"};
+ const reverse=Object.fromEntries(Object.entries(links).map(([k,v])=>[v,k]));
+ const root=document.documentElement;
+ function sync(){
+  const fr=root.lang.startsWith('fr'),i=Number(fr);
+  const u=new URL(location.href);
+  if(!routes.includes(u.pathname)||!/^https?:$/.test(location.protocol))return;
+  u.pathname=routes[i];
+  if(['en','fr'].includes(u.searchParams.get('lang')))u.searchParams.delete('lang');
+  if(/^#(en|fr|lang=(en|fr))$/.test(u.hash))u.hash='';
+  if(u.href!==location.href)history.replaceState(history.state,'',u);
+  window.ajEntry=fr?'fr':'en';
+  document.title=labels[i];
+  const alternate=document.getElementById('aj-alternate');
+  if(alternate){
+   alternate.href=routes[1-i];alternate.textContent=fr?'English':'Français';
+   alternate.lang=fr?'en':'fr';alternate.hreflang=alternate.lang+'-CA';
+   alternate.onclick=event=>{
+    if(event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+    const btn=document.querySelector('#language, #aj-locale, #lang');
+    if(btn){event.preventDefault();btn.click()}
+   }
+  }
+  const canonical=u.origin+u.pathname;
+  document.querySelector('link[rel=canonical]').href=canonical;
+  const desc=labels[2+i],short=desc.length<173?desc:desc.split('. ')[0]+'.';
+  for(const [selector,v] of [['name=description',short],['property="og:url"',canonical],['property="og:title"',labels[i]],['property="og:description"',short]]){
+   const m=document.querySelector('meta['+selector+']');if(m)m.content=v;
+  }
+  for(const a of document.querySelectorAll('a[href]')){
+   if(a.origin!==u.origin||a.getAttribute('href').startsWith('#')||a.hasAttribute('hreflang')||a.closest('[translate=no]:not(.aj-guide)'))continue;
+   const path=(fr?links:reverse)[a.pathname];
+   if(path)a.href=path+a.search+(/^#(en|fr|lang=fr)$/.test(a.hash)?'':a.hash);
+  }
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+ addEventListener('DOMContentLoaded',sync);
+ addEventListener('pageshow',sync);
+})();
+</script></body></html>

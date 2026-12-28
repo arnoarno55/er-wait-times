@@ -1,5 +1,10 @@
 # Changes / Modifications
 
+## 2026-12-28
+
+- Included the three original Leaflet 1.9.4 images referenced in the map stylesheet. The hospital feed and custom markers are unchanged.
+- Ajout des trois images d’origine de Leaflet 1.9.4 utilisées par la feuille de style de la carte. Les données des hôpitaux et les marqueurs personnalisés restent inchangés.
+
 ## 2026-12-22
 
 - Underlined map attribution links and improved keyboard focus. Localized page metadata and added application details for search.

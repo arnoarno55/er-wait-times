@@ -18,6 +18,10 @@ The refresh workflow requests a main-branch deployment every ten minutes. GitHub
 
 Only the nine listed files in site/ are published by the OIDC workflow. The publisher compares live file hashes and stops on conflicts. Review the receiver state before retrying HTTP 409. For rollback, revert the affected revision on main and verify the production folder, its reports and the bilingual homepage link.
 
+## 2026-12-28 · Map images
+
+Keep the original Leaflet 1.9.4 PNGs in `site/images/` beside the stylesheet's folder, under the existing Leaflet licence. These three files are hosted separately under `/er-wait-times/images/`. The scheduled publisher leaves them in place. Verify that `layers.png`, `layers-2x.png` and `marker-icon.png` match the repository, then open both language versions of the map and select a hospital. For rollback, compare with 2e4f6ff and remove only the three newly installed files if their contents still match. Leave all hospital data and visitor settings in place.
+
 ## 2026-12-27 · Bilingual URLs
 
 English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
